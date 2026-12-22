@@ -192,9 +192,6 @@
         <button id="themeToggle" class="w-9 h-9 rounded-xl flex items-center justify-center border transition" style="background-color: var(--surface-soft); border-color: var(--border); color: var(--text);" title="Göz dostu gündüz/gece modu">
           <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
         </button>
-        <button id="githubInfoBtn" class="hidden sm:flex h-9 px-3 rounded-xl items-center gap-1.5 border text-xs font-medium transition" style="background-color: var(--surface-soft); border-color: var(--border); color: var(--text);" title="GitHub Pages Kurulumu">
-          <i data-lucide="github" class="w-4 h-4"></i> Yayınla
-        </button>
       </div>
     </div>
   </header>
@@ -1096,27 +1093,6 @@
   </div>
 
   <!-- GitHub Deploy Info Modal -->
-  <div id="githubModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card rounded-3xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold flex items-center gap-2">
-          <i data-lucide="github" class="w-5 h-5" style="color: var(--accent);"></i> GitHub Pages ile Yayınlama
-        </h3>
-        <button id="closeGithubModal" class="w-8 h-8 rounded-lg flex items-center justify-center border" style="border-color: var(--border);">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <ol class="text-sm space-y-2 list-decimal list-inside" style="color: var(--text-muted);">
-        <li>GitHub'da yeni bir depo (repository) oluşturun (ör: <code class="px-1.5 py-0.5 rounded bg-black/10">huzur-vakti</code>).</li>
-        <li>Bu dosyayı <strong>index.html</strong> adıyla depoya yükleyin.</li>
-        <li>İsterseniz aynı klasöre kendi ezan sesinizi <strong>ezan.mp3</strong> olarak ekleyebilirsiniz.</li>
-        <li><strong>Settings → Pages → Source: Deploy from a branch (main / root)</strong> seçip kaydedin.</li>
-        <li>Birkaç dakika içinde uygulamanız ücretsiz HTTPS bağlantısıyla açılır!</li>
-        <li><strong>Telefona Uygulama Gibi Kurma (PWA):</strong> Açılan sayfada tarayıcı menüsünden <em>“Ana Ekrana Ekle”</em> seçeneğine dokunarak uygulama gibi kullanabilirsiniz.</li>
-      </ol>
-      <button id="closeGithubModalBtn" class="w-full btn-accent py-2.5 rounded-xl text-sm font-semibold">Anladım</button>
-    </div>
-  </div>
 
   <!-- Hidden Audio Elements -->
   <audio id="adhanAudio" preload="none"></audio>
@@ -1191,16 +1167,7 @@
     }
     tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-    // ---------- GITHUB MODAL ----------
-    const githubModal = document.getElementById("githubModal");
-    document.getElementById("githubInfoBtn").addEventListener("click", () => githubModal.classList.remove("hidden"));
-    document.getElementById("closeGithubModal").addEventListener("click", () => githubModal.classList.add("hidden"));
-    document.getElementById("closeGithubModalBtn").addEventListener("click", () => githubModal.classList.add("hidden"));
-    githubModal.addEventListener("click", (e) => {
-      if (e.target === githubModal) githubModal.classList.add("hidden");
-    });
-
-    // ---------- 1. EZAN VAKİTLERİ ----------
+// ---------- 1. EZAN VAKİTLERİ ----------
     const QUICK_CITIES = [
       { label: "Bartın", city: "Bartin", country: "Turkey", lat: 41.6358, lng: 32.3375 },
       { label: "İstanbul", city: "Istanbul", country: "Turkey", lat: 41.0082, lng: 28.9784 },
