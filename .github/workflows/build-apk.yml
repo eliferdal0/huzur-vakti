@@ -38,6 +38,48 @@ jobs:
           sed -i 's|</manifest>|    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
+      - name: Uygulama ikonunu yerleştir
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = "icon.jpg" if os.path.exists("icon.jpg") else ("icon.png" if os.path.exists("icon.png") else None)
+          if not src:
+              raise SystemExit("icon.jpg veya icon.png bulunamadi!")
+
+          base = Image.open(src).convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+          res_root = "android/app/src/main/res"
+          for folder, (legacy, fg) in sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              sq = base.resize((legacy, legacy), Image.LANCZOS)
+              sq.save(os.path.join(out_dir, "ic_launcher.png"))
+
+              mask = Image.new("L", (legacy, legacy), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, legacy - 1, legacy - 1), fill=255)
+              rnd = Image.new("RGBA", (legacy, legacy), (0, 0, 0, 0))
+              rnd.paste(sq, (0, 0), mask)
+              rnd.save(os.path.join(out_dir, "ic_launcher_round.png"))
+
+              canvas = Image.new("RGBA", (fg, fg), (12, 23, 42, 255))
+              inner = int(fg * 0.72)
+              fg_img = base.resize((inner, inner), Image.LANCZOS)
+              offset = (fg - inner) // 2
+              canvas.paste(fg_img, (offset, offset), fg_img)
+              canvas.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
+
+          print("Tum Android ikon boyutlari basariyla olusturuldu!")
+          EOF
+
       - name: APK derle
         working-directory: android
         run: |
